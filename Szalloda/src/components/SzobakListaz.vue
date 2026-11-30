@@ -12,10 +12,15 @@
                     <p class="card-text">1 fő</p>
                     <p class="card-text">18000 / éj</p>
                 </div>
-                <a href="#" class="btn btn-success w-100">Go somewhere</a>
+                <a href="#" class="btn btn-success w-100">Szoba foglalása</a>
             </div>
         </div>
     </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.card{
+    border-top: #194e43 solid 3px;
+}
+
+</style>

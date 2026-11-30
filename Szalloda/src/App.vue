@@ -1,5 +1,16 @@
 <script setup>
+import { ref } from 'vue';
 import SzobakListaz from './components/SzobakListaz.vue';
+
+const foglalasAktiv = ref(false);
+
+const aktival = () => {
+  if (!foglalasAktiv.value) {
+    foglalasAktiv.value = true;
+  } else {
+    foglalasAktiv.value = false
+  }
+}
 
 </script>
 
@@ -18,17 +29,21 @@ import SzobakListaz from './components/SzobakListaz.vue';
             <a class="nav-link " href="#">Foglalások</a>
           </li>
           <li class="nav-item">
-            <a class="btn btn-light">Új foglalás</a>
+            <a class="btn btn-light" @click="aktival">Új foglalás</a>
           </li>
         </div>
       </ul>
-      <div class="hero d-flex p-5">
-        <div class="herocim me-5">
+      <div class="hero d-flex justify-content-between align-items-center p-5">
+        <div class="herocim">
           <h2>Minden foglalás. <br><span>Egy helyen.</span></h2>
-          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet libero cum doloremque laborum quis
-            consequatur ad voluptatem deserunt</p>
+          <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Eveniet libero cum doloremque laborum quis consequatur
+            ad voluptatem deserunt.
+          </p>
         </div>
-        <div class="d-flex hardoboz">
+
+        <div class="hardoboz d-flex">
           <div class="egydoboz">
             <p>0</p>
             <p>szoba</p>
@@ -37,7 +52,7 @@ import SzobakListaz from './components/SzobakListaz.vue';
             <p>0</p>
             <p>foglalás</p>
           </div>
-          <div class="egydobozutolso ">
+          <div class="egydobozutolso">
             <p>0</p>
             <p>szabad most</p>
           </div>
@@ -46,8 +61,34 @@ import SzobakListaz from './components/SzobakListaz.vue';
     </nav>
   </header>
   <main>
-    <section class="p-5">
-      <h2>Szobák elérhetősége</h2>
+    <section v-if="foglalasAktiv">
+      <form class="p-5">
+        <h2 class="mb-3 text-center border-bottom pb-3">Új foglalás rögzítése</h2>
+        <div class="mb-3">
+          <label class="form-label">Név: </label>
+          <input type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Szobaszám: </label>
+          <input type="number" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Érkezés dátuma: </label>
+          <input type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Távozás dátuma: </label>
+          <input type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Vendégek száma: </label>
+          <input type="number" class="form-control">
+        </div>
+        <button type="button" class="btn btn-success w-100">Rögzítés</button>
+      </form>
+    </section>
+    <section class="p-5" v-else>
+      <h2 class="mb-3">Szobák elérhetősége</h2>
       <SzobakListaz />
     </section>
   </main>
@@ -58,27 +99,86 @@ import SzobakListaz from './components/SzobakListaz.vue';
 
 <style scoped>
 nav {
-  background-color: #14372F;
+  background-color: #153F36;
 }
-.nav-link,
-.hero {
+
+.nav-link {
   color: #fff;
 }
-o {
-  background-color: #14372F;
-}
-.hardoboz {
-  border: #fff solid 2px;
-  border-radius: 10px;
 
+.hero {
+  background-color: #153931;
+  color: #fff;
+  min-height: 350px;
+  gap: 40px;
 }
-.egydoboz {
-  border-right: #fff 2px solid;
+
+.herocim {
+  flex: 1;
+}
+
+.herocim h2 {
+  font-size: 42px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.herocim p {
+  max-width: 450px;
+  line-height: 1.6;
+}
+
+.hardoboz {
+  border: 2px solid #fff;
+  border-radius: 10px;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .egydoboz,
 .egydobozutolso {
-  padding: 10%;
+  padding: 25px 35px;
+  text-align: center;
+  min-width: 120px;
+}
+
+.egydoboz {
+  border-right: 2px solid #fff;
+}
+
+.egydoboz p:first-child,
+.egydobozutolso p:first-child {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.egydoboz p:last-child,
+.egydobozutolso p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start !important;
+    padding: 30px !important;
+  }
+
+  .herocim h2 {
+    font-size: 32px;
+  }
+
+  .hardoboz {
+    width: 100%;
+  }
+
+  .egydoboz,
+  .egydobozutolso {
+    flex: 1;
+    min-width: 0;
+    padding: 20px 10px;
+  }
 }
 
 .h2 {
