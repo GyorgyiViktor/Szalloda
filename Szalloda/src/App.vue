@@ -1,16 +1,6 @@
 <script setup>
-import { ref } from 'vue';
+import ReceptionManager from './components/ReceptionManager.vue';
 import SzobakListaz from './components/SzobakListaz.vue';
-
-const foglalasAktiv = ref(false);
-
-const aktival = () => {
-  if (!foglalasAktiv.value) {
-    foglalasAktiv.value = true;
-  } else {
-    foglalasAktiv.value = false
-  }
-}
 
 </script>
 
@@ -61,35 +51,9 @@ const aktival = () => {
     </nav>
   </header>
   <main>
-    <section v-if="foglalasAktiv">
-      <form class="p-5">
-        <h2 class="mb-3 text-center border-bottom pb-3">Új foglalás rögzítése</h2>
-        <div class="mb-3">
-          <label class="form-label">Név: </label>
-          <input type="text" class="form-control">
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Szobaszám: </label>
-          <input type="number" class="form-control">
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Érkezés dátuma: </label>
-          <input type="text" class="form-control">
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Távozás dátuma: </label>
-          <input type="text" class="form-control">
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Vendégek száma: </label>
-          <input type="number" class="form-control">
-        </div>
-        <button type="button" class="btn btn-success w-100">Rögzítés</button>
-      </form>
-    </section>
-    <section class="p-5" v-else>
-      <h2 class="mb-3">Szobák elérhetősége</h2>
-      <SzobakListaz />
+    <section class="p-5">
+      <h2>Szobák elérhetősége</h2>
+      <ReceptionManager />
     </section>
   </main>
   <footer>
