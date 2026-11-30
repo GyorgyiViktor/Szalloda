@@ -169,7 +169,7 @@ const filteredRoomsWithStatus = computed(() => {
       </div>
 
       <div class="row g-3">
-        <div v-for="item in filteredRoomsWithStatus" :key="item.room.roomNumber" class="col-md-3">
+        <div v-for="item in filteredRoomsWithStatus" :key="item.room.roomNumber" class="d-flex col">
           <SzobakListaz 
             :room="item.room" 
             :is-available="item.isAvailable" 
@@ -179,7 +179,6 @@ const filteredRoomsWithStatus = computed(() => {
       </div>
     </section>
 
-    <!-- 2. ÚJ FOGLALÁS / MÓDOSÍTÁS ŰRLAP -->
     <section id="uj-foglalas" class="card p-4 mb-5 shadow-sm">
       <h3 class="mb-3">{{ editingId !== null ? 'Foglalás módosítása' : 'Új foglalás rögzítése' }}</h3>
       <form @submit.prevent="handleSubmit" class="row g-3">
