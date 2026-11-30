@@ -1,6 +1,7 @@
 <script setup>
 import ReceptionManager from './components/ReceptionManager.vue';
 
+
 </script>
 
 <template>
@@ -51,7 +52,6 @@ import ReceptionManager from './components/ReceptionManager.vue';
   </header>
   <main>
     <section class="p-5">
-      <h2>Szobák elérhetősége</h2>
       <ReceptionManager />
     </section>
   </main>
