@@ -2,7 +2,6 @@
 import { ref, computed } from 'vue';
 import Booking from '../classes/Booking.js';
 import { initialRooms, initialBookings } from '../classes/InitialData.js';
-import SzobakListaz from './SzobakListaz.vue';
 
 const rooms = ref([...initialRooms]);
 const bookings = ref([...initialBookings]);

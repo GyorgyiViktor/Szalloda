@@ -1,6 +1,5 @@
 <script setup>
 import ReceptionManager from './components/ReceptionManager.vue';
-import SzobakListaz from './components/SzobakListaz.vue';
 
 </script>
 
