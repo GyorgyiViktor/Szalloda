@@ -1,4 +1,5 @@
 <script setup>
+import SzobakListaz from './components/SzobakListaz.vue';
 
 </script>
 
@@ -21,23 +22,22 @@
           </li>
         </div>
       </ul>
-      <div class="hero p-5 d-flex justify-content-between">
-        <div class="p-3">
-          <h2>Minden foglalás. <br>Egy helyen.</h2>
+      <div class="hero d-flex p-5">
+        <div class="herocim me-5">
+          <h2>Minden foglalás. <br><span>Egy helyen.</span></h2>
           <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eveniet libero cum doloremque laborum quis
-            consequatur ad voluptatem deserunt fugiat quam quo dicta voluptate vel suscipit enim, labore placeat
-            voluptatum deleniti.</p>
+            consequatur ad voluptatem deserunt</p>
         </div>
-        <div class="d-flex">
-          <div class="me-3">
+        <div class="d-flex hardoboz">
+          <div class="egydoboz">
             <p>0</p>
             <p>szoba</p>
           </div>
-          <div class="me-3">
+          <div class="egydoboz">
             <p>0</p>
             <p>foglalás</p>
           </div>
-          <div class="me-3">
+          <div class="egydobozutolso ">
             <p>0</p>
             <p>szabad most</p>
           </div>
@@ -46,6 +46,10 @@
     </nav>
   </header>
   <main>
+    <section class="p-5">
+      <h2>Szobák elérhetősége</h2>
+      <SzobakListaz />
+    </section>
   </main>
   <footer>
     <p class="text-center p-5">Minden jog fenntartva!</p>
@@ -53,13 +57,35 @@
 </template>
 
 <style scoped>
-nav{
-  background-color: rgb(97, 122, 97);
+nav {
+  background-color: #14372F;
 }
-.nav-link, .hero {
+.nav-link,
+.hero {
   color: #fff;
 }
-.hero{
-  background-color: #3e503e;
+o {
+  background-color: #14372F;
+}
+.hardoboz {
+  border: #fff solid 2px;
+  border-radius: 10px;
+
+}
+.egydoboz {
+  border-right: #fff 2px solid;
+}
+
+.egydoboz,
+.egydobozutolso {
+  padding: 10%;
+}
+
+.h2 {
+  font-style: italic;
+}
+
+span {
+  color: #E4C590;
 }
 </style>
