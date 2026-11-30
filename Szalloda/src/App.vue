@@ -1,4 +1,5 @@
 <script setup>
+import ReceptionManager from './components/ReceptionManager.vue';
 import SzobakListaz from './components/SzobakListaz.vue';
 
 </script>
@@ -48,7 +49,7 @@ import SzobakListaz from './components/SzobakListaz.vue';
   <main>
     <section class="p-5">
       <h2>Szobák elérhetősége</h2>
-      <SzobakListaz />
+      <ReceptionManager />
     </section>
   </main>
   <footer>
