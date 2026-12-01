@@ -8,12 +8,12 @@ export default class Booking {
     this.guestsCount = guestsCount;
   }
 
-  getNights() {
-    const start = new Date(this.checkIn);
-    const end = new Date(this.checkOut);
-    const diffTime = end - start;
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  }
+getNights() {
+  const start = new Date(this.checkIn);
+  const end = new Date(this.checkOut);
+  const diffTime = end - start;
+  return diffTime / (1000 * 60 * 60 * 24);
+}
 
   overlapsWith(targetCheckIn, targetCheckOut) {
     return targetCheckIn < this.checkOut && targetCheckOut > this.checkIn;

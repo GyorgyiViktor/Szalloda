@@ -169,11 +169,7 @@ const filteredRoomsWithStatus = computed(() => {
 
       <div class="row g-3">
         <div v-for="item in filteredRoomsWithStatus" :key="item.room.roomNumber" class="d-flex col">
-          <SzobakListaz 
-            :room="item.room" 
-            :is-available="item.isAvailable" 
-            @select-room="selectRoomForBooking"
-          />
+          <SzobakListaz :room="item.room" :is-available="item.isAvailable" @select-room="selectRoomForBooking" />
         </div>
       </div>
     </section>
@@ -220,7 +216,8 @@ const filteredRoomsWithStatus = computed(() => {
     <section id="foglalasok">
       <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h3>Aktuális foglalások</h3>
-        <input v-model="searchGuest" type="text" class="form-control w-auto" placeholder="Keresés vendégnév alapján..." />
+        <input v-model="searchGuest" type="text" class="form-control w-auto"
+          placeholder="Keresés vendégnév alapján..." />
       </div>
 
       <div v-if="filteredBookings.length === 0" class="alert alert-info">
